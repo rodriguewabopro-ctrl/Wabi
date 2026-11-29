@@ -88,7 +88,12 @@ body{background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",A
  #dashboard .launcherGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  #dashboard .launcherGrid button{min-height:78px;padding:8px 5px}
 }
-</style></head><body>
+</style><link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#0b4d35" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="./wabi-icon-192.png" />
+</head><body>
 <div class="layout"><aside class="sidebar" id="sidebar"><div class="brand"><div aria-label="Logo WABI" class="brandlogo"><svg aria-label="Panier WABI" height="32" role="img" viewbox="0 0 48 48" width="32"><path d="M5 8h6l5.2 24.2c.5 2.3 2.4 3.8 4.8 3.8h17.4l5.3-17H15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path><path d="M18 21h24l-3.2 11H20.8z" fill="currentColor" opacity=".22"></path><circle cx="22" cy="40" fill="#ffd45b" r="3.5"></circle><circle cx="36" cy="40" fill="#ffd45b" r="3.5"></circle></svg></div><div><div class="brandname">WABI</div><div class="brandtag">VOUS VENDEZ. WABI S'OCCUPE DU RESTE.</div></div></div><div class="sectiontag">ESPACE DE GESTION</div><nav class="nav" id="nav">
 <button class="active" data-page="dashboard"><span class="icon">⌂</span>Accueil</button><button data-page="finance"><span class="icon">▤</span>Argent &amp; finances</button><button data-page="stock"><span class="icon">▦</span>Produits &amp; stock</button><button data-page="crm"><span class="icon">♙</span>Mes clients</button><button data-page="ai"><span class="icon">✧</span>Assistant WABI</button><button data-page="score"><span class="icon">◉</span>Santé de mon activité</button><button data-page="marketing"><span class="icon">◈</span>Publicité &amp; promotions</button><button data-page="recommend"><span class="icon">✦</span>Conseils pour moi</button><button data-page="stores"><span class="icon">⌘</span>Mes boutiques</button><button data-page="team"><span class="icon">♧</span>Mon équipe</button></nav><div class="ai-status"><strong>✨ Assistant WABI actif</strong>Votre copilote business est prêt à analyser votre activité.</div></aside>
 <main class="main"><header class="topbar"><div class="crumb"><button class="menuBtn" id="menuBtn">☰</button> <span class="mobilebrand"><span aria-hidden="true" class="mobilelogo">🛒</span> WABI</span>   Accueil / <b id="breadcrumb">Accueil</b></div><div class="topright"><input class="search" id="search" placeholder="⌕ Rechercher…"/><div class="user"><div class="avatar">RW</div><div class="uname"><b>Rodrigue W.</b><small>Administrateur</small></div></div></div></header><div class="content">
@@ -254,5 +259,10 @@ body{background:#f4f7f5;color:#172a23;font-family:Inter,ui-sans-serif,system-ui,
  window.sendHomeAI=function(){const q=input.value.trim();if(!q){status.textContent='Écrivez une demande ou utilisez le micro.';return;}if(parse(q))return;if(oldSend)oldSend();};
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();window.sendHomeAI();}});
 })();
+</script>
+<script id="wabi-pwa-registration">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body></html>
