@@ -1,0 +1,3 @@
+WABI V21 - Accueil compact et réorganisé.
+Ouvrir index.html dans Chrome. Prototype local; données conservées dans le navigateur.
+Disposition: assistant compact, chiffres et performances, outils IA, actions rapides, modules.
