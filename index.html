@@ -176,9 +176,9 @@ renderProducts();renderActivity();renderTotals();
 <script>
 // V7: simple sales workflow linked to product stock and dynamic totals
 const V7_KEY='nexora2_v5_demo_data';
-function v7Data(){try{const d=JSON.parse(localStorage.getItem(V7_KEY)||'{}');return {products:Array.isArray(d.products)?d.products:[],clients:Array.isArray(d.clients)?d.clients:[],transactions:Array.isArray(d.transactions)?d.transactions:[]}}catch(e){return {products:[],clients:[],transactions:[]}}}
+function v7Data(){try{const d=JSON.parse(localStorage.getItem(WABI_STORE_KEY)||localStorage.getItem(V7_KEY)||'{}');return {products:Array.isArray(d.products)?d.products:[],clients:Array.isArray(d.clients)?d.clients:[],transactions:Array.isArray(d.transactions)?d.transactions:[]}}catch(e){return {products:[],clients:[],transactions:[]}}}
 let v7=nexoraData=v7Data();
-function v7Save(){try{localStorage.setItem(V7_KEY,JSON.stringify(v7))}catch(e){alert('Enregistrement local impossible. Vérifiez les paramètres du navigateur.')}}
+function v7Save(){try{localStorage.setItem(WABI_STORE_KEY,JSON.stringify(nexoraData));localStorage.setItem(V7_KEY,JSON.stringify(nexoraData))}catch(e){alert('Enregistrement local impossible. Vérifiez les paramètres du navigateur.')}}
 function v7Fmt(n){return (Number(n)||0).toLocaleString('fr-FR')+' FCFA'}
 function openModal(){const modal=document.getElementById('modal');modal.classList.add('show');const isSale=document.getElementById('type').value==='sale';document.getElementById('saleProductField').style.display=isSale?'grid':'none';document.getElementById('saleQtyField').style.display=isSale?'grid':'none';const sel=document.getElementById('saleProduct');sel.innerHTML='<option value="">Vente sans article du stock</option>'+v7.products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} — Stock ${p.qty}</option>`).join('');}
 document.getElementById('type').addEventListener('change',()=>{const isSale=document.getElementById('type').value==='sale';document.getElementById('saleProductField').style.display=isSale?'grid':'none';document.getElementById('saleQtyField').style.display=isSale?'grid':'none';});
